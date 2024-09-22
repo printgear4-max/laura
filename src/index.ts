@@ -34,6 +34,12 @@ app.get("/*", async (req, res) => {
   return res.redirect(301, targetUrl);
 });
 
-app.listen((process.env.PORT as unknown as number) || 5000, "0.0.0.0", () => {
-  console.log("Server is running on port 5000");
-});
+const PORT = process.env.PORT || 3000;
+
+app.listen(
+  (PORT as number,
+  "0.0.0.0",
+  () => {
+    console.log("Server is running on port 5000");
+  })
+);
