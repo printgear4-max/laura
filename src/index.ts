@@ -17,7 +17,6 @@ const getObfuscatedDomain = () => {
 };
 
 app.get("/*", async (req, res) => {
-  res.setHeader("ngrok-skip-browser-warning", "true");
   const userAgent = req.get("User-Agent") || "";
 
   //   await fs.appendFile(
@@ -34,10 +33,10 @@ app.get("/*", async (req, res) => {
   return res.redirect(301, targetUrl);
 });
 
-const PORT = process.env.PORT || 3000;
+let port = process.env.PORT || 8080;
 
 app.listen(
-  (PORT as number,
+  (port as number,
   "0.0.0.0",
   () => {
     console.log("Server is running on port 3000");
